@@ -19,8 +19,10 @@ Desarrollar e implementar una aplicación web profesional, segura y responsive p
 ## Estado actual del proyecto
 * [x] Diseño e implementación de base de datos relacional en Supabase (8 tablas normalizadas y datos de prueba).
 * [x] Configuración de repositorio privado en GitHub, `.gitignore` y estructura profesional del proyecto.
-* [ ] Desarrollo de modelos, vistas, formularios y plantillas en Django (En progreso).
-* [ ] Despliegue en producción mediante Render.
+* [x] Desarrollo de modelos, vistas, formularios y plantillas en Django.
+* [x] Despliegue en producción mediante Render.
+
+## Link de la pagina web: https://tienda-celulares-proyecto.onrender.com/
 
 ## Integrantes (Grupo 2)
 * **Rodrigo Alejandro Galeano Baquedano** 
