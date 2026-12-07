@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Pedido Registrado #{{ pedido.id }} | CeluStore HN{% endblock %}
+
+{% block content %}
+<div class="exito-card">
+    <div class="exito-icon">✅</div>
+    <h1>¡Pedido #{{ pedido.id }} registrado con éxito!</h1>
+    <p>Hemos reservado tus equipos y actualizado el inventario en nuestra base de datos.</p>
+
+    <div class="orden-info">
+        <p><strong>Cliente:</strong> {{ pedido.cliente.nombre_completo }} ({{ pedido.cliente.correo }})</p>
+        <p><strong>Teléfono:</strong> {{ pedido.cliente.telefono }}</p>
+        <p><strong>Dirección de entrega:</strong> {{ pedido.direccion_envio }}</p>
+        <p><strong>Estado del pedido:</strong> <span class="badge-estado">{{ pedido.get_estado_display }}</span></p>
+    </div>
+
+    <h3>Resumen de dispositivos comprados</h3>
+    <table class="tabla-carrito">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for det in detalles %}
+                <tr>
+                    <td>{{ det.producto.marca.nombre }} {{ det.producto.modelo }}</td>
+                    <td>{{ det.cantidad }}</td>
+                    <td>L {{ det.precio_unitario }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-exito">
+        <strong>Total del pedido: L {{ pedido.total }}</strong>
+    </div>
+
+    <a href="{% url 'catalogo' %}" class="btn btn-primary btn-lg">Volver al catálogo</a>
+</div>
+{% endblock %}

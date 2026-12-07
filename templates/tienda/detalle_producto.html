@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.marca.nombre }} {{ producto.modelo }} | CeluStore HN{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'catalogo' %}">&larr; Volver al catálogo</a>
+</div>
+
+<div class="detalle-box">
+    <div class="detalle-img">
+        {% if producto.imagen_url %}
+            <img src="{{ producto.imagen_url }}" alt="{{ producto.modelo }}">
+        {% else %}
+            <div class="img-placeholder-lg">📱</div>
+        {% endif %}
+    </div>
+
+    <div class="detalle-info">
+        <div class="badges-row">
+            <span class="badge-marca">{{ producto.marca.nombre }}</span>
+            <span class="badge-cat">{{ producto.categoria.nombre }}</span>
+        </div>
+        <h1>{{ producto.modelo }}</h1>
+        <p class="detalle-precio">L {{ producto.precio }}</p>
+
+        <div class="specs-box">
+            <h3>Especificaciones técnicas</h3>
+            <p>{{ producto.especificaciones }}</p>
+        </div>
+
+        <p class="detalle-stock">
+            Estado: 
+            {% if producto.stock > 0 %}
+                <strong class="in-stock">En stock ({{ producto.stock }} unidades)</strong>
+            {% else %}
+                <strong class="out-stock">Agotado</strong>
+            {% endif %}
+        </p>
+
+        <div class="detalle-actions">
+            {% if producto.stock > 0 %}
+                <a href="{% url 'agregar_carrito' producto.id %}" class="btn btn-primary btn-lg">
+                    🛒 Agregar al carrito
+                </a>
+            {% else %}
+                <button class="btn btn-disabled btn-lg" disabled>Sin existencias</button>
+            {% endif %}
+            <a href="{% url 'catalogo' %}" class="btn btn-secondary btn-lg">Seguir explorando</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

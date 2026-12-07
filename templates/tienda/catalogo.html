@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo de Celulares | CeluStore HN{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Explora nuestros teléfonos celulares</h1>
+    <p>Encuentra equipos de última generación con disponibilidad en tiempo real y envío seguro.</p>
+</section>
+
+<form method="get" action="{% url 'catalogo' %}" class="filtros-bar">
+    <input type="text" name="q" placeholder="Buscar modelo o característica (ej. Snapdragon, 256GB)..." value="{{ q }}">
+    
+    <select name="marca">
+        <option value="">Todas las marcas</option>
+        {% for marca in marcas %}
+            <option value="{{ marca.id }}" {% if marca_seleccionada == marca.id|stringformat:"s" %}selected{% endif %}>
+                {{ marca.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="categoria">
+        <option value="">Todas las gamas</option>
+        {% for cat in categorias %}
+            <option value="{{ cat.id }}" {% if categoria_seleccionada == cat.id|stringformat:"s" %}selected{% endif %}>
+                {{ cat.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+    {% if q or marca_seleccionada or categoria_seleccionada %}
+        <a href="{% url 'catalogo' %}" class="btn btn-secondary">Limpiar</a>
+    {% endif %}
+</form>
+
+<div class="productos-grid">
+    {% for producto in productos %}
+        <article class="card">
+            <div class="card-img">
+                {% if producto.imagen_url %}
+                    <img src="{{ producto.imagen_url }}" alt="{{ producto.modelo }}">
+                {% else %}
+                    <div class="img-placeholder">📱</div>
+                {% endif %}
+                <span class="tag-gama">{{ producto.categoria.nombre }}</span>
+            </div>
+            <div class="card-body">
+                <span class="marca-label">{{ producto.marca.nombre }}</span>
+                <h3>{{ producto.modelo }}</h3>
+                <p class="specs-short">{{ producto.especificaciones|truncatechars:75 }}</p>
+                <div class="card-meta">
+                    <span class="precio">L {{ producto.precio }}</span>
+                    <span class="stock {% if producto.stock > 0 %}in-stock{% else %}out-stock{% endif %}">
+                        {% if producto.stock > 0 %}{{ producto.stock }} disponibles{% else %}Agotado{% endif %}
+                    </span>
+                </div>
+                <div class="card-actions">
+                    <a href="{% url 'detalle_producto' producto.id %}" class="btn btn-outline">Ver ficha</a>
+                    {% if producto.stock > 0 %}
+                        <a href="{% url 'agregar_carrito' producto.id %}" class="btn btn-primary">+ Carrito</a>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <p>No se encontraron celulares con los filtros seleccionados.</p>
+            <a href="{% url 'catalogo' %}" class="btn btn-primary">Ver todo el catálogo</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

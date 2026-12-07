@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrito de Compras | CeluStore HN{% endblock %}
+
+{% block content %}
+<h1>Tu Carrito de Compras</h1>
+
+{% if items %}
+    <div class="table-responsive">
+        <table class="tabla-carrito">
+            <thead>
+                <tr>
+                    <th>Dispositivo</th>
+                    <th>Precio Unitario</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>
+                            <strong>{{ item.producto.marca.nombre }} {{ item.producto.modelo }}</strong>
+                        </td>
+                        <td>L {{ item.producto.precio }}</td>
+                        <td>{{ item.cantidad }}</td>
+                        <td><strong>L {{ item.subtotal }}</strong></td>
+                        <td>
+                            <a href="{% url 'eliminar_carrito' item.producto.id %}" class="btn btn-danger btn-sm">
+                                Quitar
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="carrito-resumen">
+        <div class="total-box">
+            <span>Total a pagar:</span>
+            <h2>L {{ total }}</h2>
+        </div>
+        <div class="resumen-actions">
+            <a href="{% url 'catalogo' %}" class="btn btn-secondary">Seguir comprando</a>
+            <a href="{% url 'confirmar_pedido' %}" class="btn btn-primary btn-lg">Proceder al pedido &rarr;</a>
+        </div>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>Aún no has agregado teléfonos a tu carrito.</p>
+        <a href="{% url 'catalogo' %}" class="btn btn-primary">Ir al catálogo</a>
+    </div>
+{% endif %}
+{% endblock %}

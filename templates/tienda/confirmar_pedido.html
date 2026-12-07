@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Pedido | CeluStore HN{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Datos de Entrega y Confirmación</h1>
+    <p class="form-subtitle">Completa tus datos de contacto para registrar tu orden y reservar el inventario.</p>
+
+    <form method="post" action="{% url 'confirmar_pedido' %}" class="checkout-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="nombre_completo">Nombre completo *</label>
+            <input type="text" id="nombre_completo" name="nombre_completo" required placeholder="Ej. Carlos Mendoza">
+        </div>
+
+        <div class="form-group">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="correo" required placeholder="Ej. carlos@correo.com">
+        </div>
+
+        <div class="form-group">
+            <label for="telefono">Teléfono de contacto *</label>
+            <input type="text" id="telefono" name="telefono" required placeholder="Ej. 9988-7766">
+        </div>
+
+        <div class="form-group">
+            <label for="direccion">Dirección exacta de envío *</label>
+            <textarea id="direccion" name="direccion" rows="3" required placeholder="Colonia, bloque, número de casa y ciudad..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'ver_carrito' %}" class="btn btn-secondary">Volver al carrito</a>
+            <button type="submit" class="btn btn-primary btn-lg">Confirmar Pedido</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
